@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Vertex AI Club | $300 Master Guide</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(18, 24, 38, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.35);
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.3);
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .badge span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-wrap {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 100px;
+      height: 8px;
+      overflow: hidden;
+      margin: 12px 0 20px;
+      border: 1px solid var(--card-border);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 100px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .stat-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      padding: 12px 8px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .step-item {
+      border: 1px solid var(--card-border);
+      background: rgba(18, 24, 38, 0.6);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .step-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .step-header:active {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .step-badge.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04101e;
+    }
+    .step-arrow {
+      color: var(--text-muted);
+      font-size: 11px;
+      transition: transform 0.2s ease;
+    }
+    .step-item.open .step-arrow {
+      transform: rotate(180deg);
+    }
+    .step-body {
+      display: none;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--card-border);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .step-item.open .step-body {
+      display: block;
+    }
+
+    .alert {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #fef3c7;
+      margin: 10px 0;
+    }
+    .alert strong {
+      color: var(--warning);
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101e;
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .code-snippet {
+      position: relative;
+      background: #040813;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #38bdf8;
+      overflow-x: auto;
+    }
+    .copy-chip {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 16px 20px;
+      z-index: 100;
+    }
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-item.active {
+      color: var(--primary);
+    }
+    .tab-icon {
+      font-size: 18px;
+    }
+
+    .tab-view {
+      display: none;
+    }
+    .tab-view.active {
+      display: block;
+      animation: tabFadeIn 0.2s ease;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- VIEW 1: MANUAL (7 STEPS) -->
+    <div id="view-manual" class="tab-view active">
+      <div class="badge">
+        <span></span> VERTEX AI PRIVATE CLUB
+      </div>
+      <h1 class="title" id="club-title">Интерактивный мануал: $300 в Google Cloud</h1>
+      <p class="subtitle">Пошаговый регламент запуска безлимитных токенов Gemini 3.1 Pro и Claude без абонентской платы.</p>
+
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);">
+        <span>Прогресс выполнения:</span>
+        <span id="progress-text">1 из 8 шагов</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-val">$300</div>
+          <div class="stat-lbl">Грант</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">90 дн.</div>
+          <div class="stat-lbl">Срок</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">0 ₽</div>
+          <div class="stat-lbl">Токены</div>
+        </div>
+      </div>
+
+      <!-- STEP 0 -->
+      <div class="step-item open" id="step-card-0">
+        <div class="step-header" onclick="toggleStep('step-card-0')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-0">0</div>
+            <span>Подготовка карты (тариф Easy)</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>Российские карты не принимаются. Нужна виртуальная карта с поддержкой 3D-Secure, которую Google Cloud принимает с первого раза.</p>
+          <div style="margin: 12px 0;">
+            <a href="https://t.me/WantToPayBot?start=w17851188--FEKGT" target="_blank" class="btn btn-primary" onclick="vibrate()">
+              <span>Оформить карту в WantToPay</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="alert">
+            <strong>⚠️ КРИТИЧЕСКИЙ СЕКРЕТ $35:</strong><br>
+            При пополнении выберите <strong>$35</strong> (~3 500 ₽ через СБП). Google сначала делает холд $1, а затем замораживает $25–30 для проверки баланса. Если на карте меньше $30 — Google выдаёт бан аккаунта! С балансом $35 верификация проходит за секунду, а вся сумма размораживается обратно.
+          </div>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px;" onclick="markDone(0)">
+            ✓ Отметить шаг выполненным
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step-item" id="step-card-1">
+        <div class="step-header" onclick="toggleStep('step-card-1')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-1">1</div>
+            <span>Создание проекта (No Organization)</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>1. Откройте <a href="https://console.cloud.google.com/" target="_blank" style="color: var(--primary);">console.cloud.google.com</a> под личным Google-аккаунтом.</p>
+          <p>2. Вверху нажмите на селектор проектов → кнопка <strong>«NEW PROJECT»</strong>.</p>
+          <p>3. Назовите проект латиницей (например: <code>ai-hub-prod</code>).</p>
+          <div class="alert">
+            <strong>⚠️ ЖЕЛЕЗНОЕ ПРАВИЛО:</strong><br>
+            В поле <strong>Organization</strong> обязательно выберите <strong>«No organization»</strong> (Без организации). Если выбрать домен, включится корпоративная блокировка доступа к LLM.
+          </div>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px;" onclick="markDone(1)">
+            ✓ Отметить шаг выполненным
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-item" id="step-card-2">
+        <div class="step-header" onclick="toggleStep('step-card-2')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-2">2</div>
+            <span>Привязка триального биллинга ($300)</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>1. Перейдите в меню слева: <strong>Billing → Manage billing accounts</strong>.</p>
+          <p>2. Нажмите синюю кнопку <strong>«Start My Free Trial»</strong>.</p>
+          <p>3. Введите реквизиты карты из WantToPay. Код подтверждения 3D-Secure прилетит в Telegram-бота WantToPay.</p>
+          <p>4. Нажмите Submit. Google активирует триал и начислит <strong>$300 на баланс</strong>.</p>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(2)">
+            ✓ Отметить шаг выполненным
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-item" id="step-card-3">
+        <div class="step-header" onclick="toggleStep('step-card-3')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-3">3</div>
+            <span>Включение Vertex AI API</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>1. В поиске консоли введите <strong>Vertex AI API</strong>.</p>
+          <p>2. Откройте страницу сервиса и нажмите <strong>«ENABLE»</strong>.</p>
+          <p>3. Дождитесь 15–20 секунд, пока статус не сменится на API Enabled.</p>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(3)">
+            ✓ Отметить шаг выполненным
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4-5 -->
+      <div class="step-item" id="step-card-4">
+        <div class="step-header" onclick="toggleStep('step-card-4')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-4">4</div>
+            <span>Сервисный аккаунт и JSON-ключ</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>1. Откройте раздел <strong>IAM & Admin → Service Accounts</strong>.</p>
+          <p>2. Нажмите <strong>Create Service Account</strong> (имя: <code>ai-runner</code>).</p>
+          <p>3. На шаге 2 назначьте роль: <strong>Vertex AI User</strong>.</p>
+          <p>4. Кликните по созданному аккаунту → вкладка <strong>Keys → Add Key → Create new key → JSON</strong>.</p>
+          <p>5. Файл приватного ключа скачается на ваше устройство.</p>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(4)">
+            ✓ Отметить шаг выполненным
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-item" id="step-card-6">
+        <div class="step-header" onclick="toggleStep('step-card-6')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-6">5</div>
+            <span>Подключение к софту (Cursor, OpenWebUI)</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>Полученный JSON-ключ можно напрямую скармливать в любой софт:</p>
+          <p>• <strong>Cursor / VS Code:</strong> через расширение Claude/Gemini API.</p>
+          <p>• <strong>Open WebUI / LibreChat / NextChat:</strong> в настройках провайдера Vertex AI.</p>
+          <p>• <strong>Python / Curl:</strong> авторизация через стандартный Google Auth OAuth2.</p>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(5)">
+            ✓ Отметить шаг выполненным
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="step-item" id="step-card-7">
+        <div class="step-header" onclick="toggleStep('step-card-7')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-7">6</div>
+            <span>Защита карты ($1 лимит)</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>Чтобы гарантировать нулевой риск списаний после завершения триала:</p>
+          <p>1. В боте WantToPay откройте настройки карты.</p>
+          <p>2. Установите <strong>месячный лимит на покупки: $1</strong> (или временно заморозьте карту кнопкой Freeze).</p>
+          <p>3. Google никогда не спишет ни цента сверх положенного.</p>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(6)">
+            ✓ Отметить шаг выполненным
+          </button>
+        </div>
+      </div>
+
+      <!-- BONUS VALIDATOR -->
+      <div class="step-item" id="step-card-8">
+        <div class="step-header" onclick="toggleStep('step-card-8')">
+          <div class="step-left">
+            <div class="step-badge" id="badge-8">★</div>
+            <span>Бонус: Скрипт-валидатор ключа (2 сек)</span>
+          </div>
+          <span class="step-arrow">▼</span>
+        </div>
+        <div class="step-body">
+          <p>Готовый скрипт на стандартном Python 3 (без зависимостей) проверяет доступ к Gemini 3.1 Pro за 2 секунды:</p>
+          <div class="code-snippet">
+            <button class="copy-chip" onclick="copyCode()">Copy</button>
+            <pre id="val-code">python3 test_key.py /path/to/key.json</pre>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted);">Проверяет JWT-токен, права сервисного аккаунта и делает тестовый запрос в Google Vertex AI.</p>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(7)">
+            ✓ Готово! Все шаги пройдены
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VIEW 2: SUPPORT / COMMUNITY -->
+    <div id="view-support" class="tab-view">
+      <div class="badge" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3); color: var(--accent);">
+        ⚡ ЗАКРЫТЫЙ КЛУБ
+      </div>
+      <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">Поддержка участников</h2>
+      <p class="subtitle">Возникли технические вопросы по консоли Google, картам или подключению к софту? Автор на связи.</p>
+
+      <div class="card">
+        <div style="font-size: 15px; font-weight: 700; margin-bottom: 8px;">Связь с автором проекта</div>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+          Помощь по сложным интеграциям, кастомным промптам и настройке AI-пайплайнов для личных и коммерческих проектов.
+        </p>
+        <a href="https://t.me/Kofenberg" target="_blank" class="btn btn-accent" onclick="vibrate()">
+          <span>Написать @Kofenberg</span>
+          <span>💬</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="tabbar">
+    <button class="tab-item active" onclick="switchNav('view-manual', this)">
+      <span class="tab-icon">📖</span>
+      <span>Мануал</span>
+    </button>
+    <button class="tab-item" onclick="switchNav('view-support', this)">
+      <span class="tab-icon">💬</span>
+      <span>Поддержка</span>
+    </button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      tg.setHeaderColor('#0b0f19');
+      tg.setBackgroundColor('#0b0f19');
+
+      const user = tg.initDataUnsafe?.user;
+      if (user?.first_name) {
+        document.getElementById('club-title').innerText = `${user.first_name}, твой мануал на $300`;
+      }
+    }
+
+    function vibrate() {
+      if (tg?.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred('medium');
+      }
+    }
+
+    function switchNav(viewId, el) {
+      vibrate();
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleStep(id) {
+      vibrate();
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    let completedSteps = new Set([0]);
+
+    function markDone(stepIdx) {
+      vibrate();
+      completedSteps.add(stepIdx);
+      document.getElementById(`badge-${stepIdx}`).classList.add('done');
+      document.getElementById(`badge-${stepIdx}`).innerText = '✓';
+      
+      const pct = Math.round((completedSteps.size / 8) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-text').innerText = `${completedSteps.size} из 8 шагов (${pct}%)`;
+
+      // Auto close current, open next
+      const current = document.getElementById(`step-card-${stepIdx}`);
+      if (current) current.classList.remove('open');
+      const nextIdx = stepIdx === 4 ? 6 : stepIdx + 1;
+      const next = document.getElementById(`step-card-${nextIdx}`);
+      if (next) next.classList.add('open');
+    }
+
+    function copyCode() {
+      vibrate();
+      const code = document.getElementById('val-code').innerText;
+      navigator.clipboard.writeText(code);
+      const chip = document.querySelector('.copy-chip');
+      chip.innerText = 'Copied! ✓';
+      setTimeout(() => chip.innerText = 'Copy', 2000);
+    }
+  </script>
+</body>
+</html>
