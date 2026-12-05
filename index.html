@@ -419,12 +419,21 @@
           <span class="step-arrow">▼</span>
         </div>
         <div class="step-body">
-          <p>1. Нажмите на иконку главного меню <strong>☰</strong> (три полоски) в <strong>левом верхнем углу сайта</strong>.</p>
-          <p>2. В выпадающем меню выберите <strong>Billing</strong> (Биллинг) → затем <strong>Manage billing accounts</strong>.</p>
-          <p>3. Вверху по центру страницы нажмите синюю кнопку <strong>«Start My Free Trial»</strong> (или «Try for free»).</p>
-          <p>4. В открывшейся форме введите реквизиты вашей карты из WantToPay. Одноразовый код 3D-Secure придёт в Telegram-бота WantToPay.</p>
-          <p>5. Нажмите кнопку <strong>Submit</strong> внизу формы — Google мгновенно активирует аккаунт и начислит <strong>$300 кредитов на баланс</strong>.</p>
-          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(2)">
+          <p>1. Нажмите на меню <strong>☰</strong> (три полоски) в <strong>левом верхнем углу сайта</strong> → выберите <strong>Billing</strong> (Биллинг) → затем <strong>Manage billing accounts</strong>.</p>
+          <p>2. Вверху по центру нажмите синюю кнопку <strong>«Start My Free Trial»</strong> (или «Try for free»).</p>
+          
+          <div class="alert" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.35); color: #d1fae5; margin: 12px 0;">
+            <strong style="color: #10b981; font-size: 13px;">🌍 КРИТИЧЕСКИЙ ШАГ — СТРАНА И АДРЕС КАРТЫ:</strong><br>
+            В начале формы Google требует указать <strong>Country (Страну)</strong> и <strong>Billing Address (Адрес выставления счетов)</strong>.<br>
+            • Откройте бота WantToPay: в реквизитах карты указаны не только 16 цифр, но и <strong>Страна эмитента</strong> (обычно <em>United States / США</em> или <em>Cyprus / Кипр</em>), город, штат и почтовый индекс (ZIP).<br>
+            • <strong>ЖЕЛЕЗНОЕ ПРАВИЛО:</strong> в выпадающем списке Country выберите <strong>СТРОГО ТУ СТРАНУ</strong>, которая указана в реквизитах в WantToPay, и вбейте выданный адрес с индексом. Если оставить Россию или ошибиться со страной — антифрод Google мгновенно отклонит карту из-за несовпадения банковского биллинга!
+          </div>
+
+          <p>3. В блоке <strong>Payment method</strong> введите номер карты, срок действия (MM/YY) и код CVC из бота.</p>
+          <p>4. Нажмите кнопку <strong>Start My Free Trial</strong> внизу. Одноразовый код подтверждения 3D-Secure придёт прямо в Telegram-бота WantToPay — подтвердите операцию.</p>
+          <p>5. Готово! Система одобрит карту, холд $1 снимется, и на ваш баланс поступят <strong>$300 подарочных кредитов на 90 дней</strong>.</p>
+          
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 12px;" onclick="markDone(2)">
             ✓ Отметить шаг выполненным
           </button>
         </div>
