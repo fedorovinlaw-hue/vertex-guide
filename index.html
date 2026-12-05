@@ -394,14 +394,16 @@
           <span class="step-arrow">▼</span>
         </div>
         <div class="step-body">
-          <p>1. Откройте <a href="https://console.cloud.google.com/" target="_blank" style="color: var(--primary);">console.cloud.google.com</a> под личным Google-аккаунтом.</p>
-          <p>2. Вверху нажмите на селектор проектов → кнопка <strong>«NEW PROJECT»</strong>.</p>
-          <p>3. Назовите проект латиницей (например: <code>ai-hub-prod</code>).</p>
+          <p>1. Перейдите в <a href="https://console.cloud.google.com/" target="_blank" style="color: var(--primary);">console.cloud.google.com</a> и авторизуйтесь под своим личным Google-аккаунтом.</p>
+          <p>2. <strong>Где найти селектор проектов:</strong> посмотрите в <strong>левый верхний угол</strong> верхней синей шапки сайта (сразу справа от цветного логотипа Google Cloud, левее поисковой строки). Кликните на выпадающий список проектов со стрелочкой <code>▼</code>.</p>
+          <p>3. <strong>Где кнопка «NEW PROJECT»:</strong> в центре экрана откроется всплывающее окно со списком проектов. Посмотрите в <strong>правый верхний угол этого всплывающего окна</strong> и нажмите синюю кнопку <strong>«NEW PROJECT»</strong> (Новый проект).</p>
+          <p>4. В поле <strong>Project name</strong> введите любое имя латиницей (например: <code>ai-hub-prod</code>).</p>
           <div class="alert">
-            <strong>⚠️ ЖЕЛЕЗНОЕ ПРАВИЛО:</strong><br>
-            В поле <strong>Organization</strong> обязательно выберите <strong>«No organization»</strong> (Без организации). Если выбрать домен, включится корпоративная блокировка доступа к LLM.
+            <strong>⚠️ ЖЕЛЕЗНОЕ ПРАВИЛО (БЕЗ ОШИБОК):</strong><br>
+            В строке <strong>Organization</strong> (Организация) нажмите выпадающий список и выберите строго <strong>«No organization»</strong> (Без организации). Если оставить домен компании/организации, включится корпоративная политика безопасности Google с запретом на вызов внешних нейросетей!
           </div>
-          <button class="btn btn-outline" style="padding: 8px; font-size: 12px;" onclick="markDone(1)">
+          <p>5. Нажмите кнопку <strong>«CREATE»</strong> внизу слева и подождите 5 секунд.</p>
+          <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(1)">
             ✓ Отметить шаг выполненным
           </button>
         </div>
@@ -417,10 +419,11 @@
           <span class="step-arrow">▼</span>
         </div>
         <div class="step-body">
-          <p>1. Перейдите в меню слева: <strong>Billing → Manage billing accounts</strong>.</p>
-          <p>2. Нажмите синюю кнопку <strong>«Start My Free Trial»</strong>.</p>
-          <p>3. Введите реквизиты карты из WantToPay. Код подтверждения 3D-Secure прилетит в Telegram-бота WantToPay.</p>
-          <p>4. Нажмите Submit. Google активирует триал и начислит <strong>$300 на баланс</strong>.</p>
+          <p>1. Нажмите на иконку главного меню <strong>☰</strong> (три полоски) в <strong>левом верхнем углу сайта</strong>.</p>
+          <p>2. В выпадающем меню выберите <strong>Billing</strong> (Биллинг) → затем <strong>Manage billing accounts</strong>.</p>
+          <p>3. Вверху по центру страницы нажмите синюю кнопку <strong>«Start My Free Trial»</strong> (или «Try for free»).</p>
+          <p>4. В открывшейся форме введите реквизиты вашей карты из WantToPay. Одноразовый код 3D-Secure придёт в Telegram-бота WantToPay.</p>
+          <p>5. Нажмите кнопку <strong>Submit</strong> внизу формы — Google мгновенно активирует аккаунт и начислит <strong>$300 кредитов на баланс</strong>.</p>
           <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(2)">
             ✓ Отметить шаг выполненным
           </button>
@@ -437,9 +440,10 @@
           <span class="step-arrow">▼</span>
         </div>
         <div class="step-body">
-          <p>1. В поиске консоли введите <strong>Vertex AI API</strong>.</p>
-          <p>2. Откройте страницу сервиса и нажмите <strong>«ENABLE»</strong>.</p>
-          <p>3. Дождитесь 15–20 секунд, пока статус не сменится на API Enabled.</p>
+          <p>1. В <strong>поисковой строке по центру верхней панели сайта</strong> введите: <code>Vertex AI API</code>.</p>
+          <p>2. Кликните по первой строке в результатах поиска — откроется страница сервиса Vertex AI.</p>
+          <p>3. Нажмите большую синюю кнопку <strong>«ENABLE»</strong> (Включить) по центру страницы.</p>
+          <p>4. Подождите 10–15 секунд, пока система активирует API (появится зелёный статус Enabled).</p>
           <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(3)">
             ✓ Отметить шаг выполненным
           </button>
@@ -456,11 +460,12 @@
           <span class="step-arrow">▼</span>
         </div>
         <div class="step-body">
-          <p>1. Откройте раздел <strong>IAM & Admin → Service Accounts</strong>.</p>
-          <p>2. Нажмите <strong>Create Service Account</strong> (имя: <code>ai-runner</code>).</p>
-          <p>3. На шаге 2 назначьте роль: <strong>Vertex AI User</strong>.</p>
-          <p>4. Кликните по созданному аккаунту → вкладка <strong>Keys → Add Key → Create new key → JSON</strong>.</p>
-          <p>5. Файл приватного ключа скачается на ваше устройство.</p>
+          <p>1. Нажмите меню <strong>☰</strong> в <strong>левом верхнем углу сайта</strong> → выберите <strong>IAM & Admin</strong> → пункт <strong>Service Accounts</strong>.</p>
+          <p>2. В верхней панели инструментов нажмите кнопку <strong>«+ CREATE SERVICE ACCOUNT»</strong>.</p>
+          <p>3. В поле <strong>Service account name</strong> укажите имя латиницей (например: <code>ai-runner</code>) и нажмите <strong>Create and continue</strong>.</p>
+          <p>4. <strong>Назначение роли:</strong> в поле Role найдите и выберите строго: <strong>Vertex AI User</strong> (Пользователь Vertex AI), затем нажмите <strong>Done</strong> внизу.</p>
+          <p>5. В списке найдите созданный аккаунт и кликните на него. Вверху перейдите на вкладку <strong>Keys</strong> (Ключи) → нажмите выпадающую кнопку <strong>Add Key</strong> → выберите <strong>Create new key</strong> → выберите формат <strong>JSON</strong> → нажмите <strong>CREATE</strong>.</p>
+          <p>6. Файл с приватным ключом <code>.json</code> автоматически скачается на ваше устройство — это и есть ваш рабочий API-ключ к нейросетям!</p>
           <button class="btn btn-outline" style="padding: 8px; font-size: 12px; margin-top: 10px;" onclick="markDone(4)">
             ✓ Отметить шаг выполненным
           </button>
