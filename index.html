@@ -319,9 +319,72 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Anti-copy & Security Protection */
+    @media print {
+      html, body {
+        display: none !important;
+      }
+    }
+
+    *, *::before, *::after {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    #watermark-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none !important;
+      z-index: 999999;
+      opacity: 0.12;
+      mix-blend-mode: screen;
+    }
+
+    #access-denied-screen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0b0f19;
+      background-image: radial-gradient(circle at 50% 30%, rgba(239, 68, 68, 0.15) 0%, transparent 60%);
+      z-index: 1000000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Dynamic Security Watermark Layer -->
+  <div id=watermark-layer></div>
+
+  <!-- Access Restriction Screen (Outside TG / Non-whitelisted) -->
+  <div id=access-denied-screen>
+    <div style="font-size: 48px; margin-bottom: 16px;">🔒</div>
+    <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 10px; color: #f8fafc;" id="lock-title">Персональный закрытый доступ</h2>
+    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; max-width: 340px;" id="lock-msg">
+      Данный мануал защищен протоколом индивидуального лицензирования и доступен только авторизованным участникам внутри Telegram.
+    </p>
+    <a href="https://t.me/Kofenberg" target="_blank" class="btn btn-primary" style="text-decoration: none; width: auto; padding: 12px 24px; display: inline-flex; align-items: center; gap: 8px;">
+      <span>Запросить доступ у автора</span>
+      <span>💬</span>
+    </a>
+  </div>
+
+  <div id="app-content">
 
   <div class="container">
 
@@ -654,6 +717,7 @@
       <span>Поддержка</span>
     </button>
   </nav>
+  </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
@@ -744,6 +808,119 @@
       chip.innerText = 'Copied! ✓';
       setTimeout(() => chip.innerText = 'Copy', 2000);
     }
+
+    // --- SECURITY, ANTI-LEAK & TELEGRAM VALIDATION ---
+    (function initSecurity() {
+      // Whitelist configuration (empty = any Telegram user; or [ID1, ID2, ...])
+      const ALLOWED_TELEGRAM_IDS = [];
+
+      // Disable right-click context menu
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      });
+
+      // Disable drag and text select gestures
+      document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+      document.addEventListener('selectstart', function(e) { e.preventDefault(); });
+
+      // Disable inspect, devtools, view source and print hotkeys
+      document.addEventListener('keydown', function(e) {
+        if (e.keyCode === 123) { e.preventDefault(); return false; } // F12
+        if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { // Ctrl+Shift+I/J/C
+          e.preventDefault(); return false;
+        }
+        if (e.metaKey && e.altKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { // Mac Cmd+Opt+I/J/C
+          e.preventDefault(); return false;
+        }
+        if (e.ctrlKey && e.keyCode === 85) { e.preventDefault(); return false; } // Ctrl+U
+        if ((e.ctrlKey || e.metaKey) && e.keyCode === 83) { e.preventDefault(); return false; } // Ctrl+S
+        if ((e.ctrlKey || e.metaKey) && e.keyCode === 80) { e.preventDefault(); return false; } // Ctrl+P
+        if ((e.ctrlKey || e.metaKey) && e.keyCode === 67) { // Ctrl+C
+          if (!window.isExplicitCopyAllowed) {
+            e.preventDefault();
+            return false;
+          }
+        }
+      });
+
+      const tgApp = window.Telegram?.WebApp;
+      const user = tgApp?.initDataUnsafe?.user;
+      const isInsideTelegram = Boolean(tgApp && tgApp.initData && tgApp.initData.length > 0 && user?.id);
+
+      // Verify environment: Must be opened inside Telegram
+      if (!isInsideTelegram) {
+        const appBox = document.getElementById('app-content');
+        if (appBox) appBox.style.display = 'none';
+        const deniedScreen = document.getElementById('access-denied-screen');
+        if (deniedScreen) deniedScreen.style.display = 'flex';
+        const titleEl = document.getElementById('lock-title');
+        if (titleEl) titleEl.innerText = 'Доступ только через Telegram';
+        const msgEl = document.getElementById('lock-msg');
+        if (msgEl) msgEl.innerText = 'Мануал открывается строго через авторизованного Telegram-бота или закрытый канал с подтвержденной персональной лицензией.';
+        return;
+      }
+
+      // Whitelist check if activated
+      if (ALLOWED_TELEGRAM_IDS.length > 0 && !ALLOWED_TELEGRAM_IDS.includes(user.id)) {
+        const appBox = document.getElementById('app-content');
+        if (appBox) appBox.style.display = 'none';
+        const deniedScreen = document.getElementById('access-denied-screen');
+        if (deniedScreen) deniedScreen.style.display = 'flex';
+        const titleEl = document.getElementById('lock-title');
+        if (titleEl) titleEl.innerText = 'Лицензия не активирована';
+        const msgEl = document.getElementById('lock-msg');
+        if (msgEl) msgEl.innerText = 'Ваш Telegram ID (' + user.id + ') не найден в базе допущенных участников. Напишите автору для активации доступа.';
+        return;
+      }
+
+      // Dynamic Canvas Watermark
+      function buildWatermark() {
+        let layer = document.getElementById('watermark-layer');
+        if (!layer) {
+          layer = document.createElement('div');
+          layer.id = 'watermark-layer';
+          document.body.appendChild(layer);
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 300;
+        canvas.height = 170;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.translate(150, 85);
+        ctx.rotate(-25 * Math.PI / 180);
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.fillStyle = '#38bdf8';
+        ctx.textAlign = 'center';
+
+        const userTag = user?.username ? '@' + user.username : (user?.first_name || 'TG User');
+        const userId = user?.id ? 'ID: ' + user.id : 'PROTECTED';
+        ctx.fillText(userTag + ' • ' + userId, 0, -10);
+        ctx.font = '500 10px monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('VERTEX AI PRIVATE PASS', 0, 10);
+        ctx.restore();
+
+        const dataUrl = canvas.toDataURL('image/png');
+        layer.style.backgroundImage = 'url(' + dataUrl + ')';
+        layer.style.backgroundRepeat = 'repeat';
+      }
+
+      buildWatermark();
+
+      // Tamper-resistance via MutationObserver
+      const observer = new MutationObserver(function() {
+        const layer = document.getElementById('watermark-layer');
+        if (!layer || layer.style.display === 'none' || layer.style.visibility === 'hidden' || parseFloat(window.getComputedStyle(layer).opacity) < 0.05) {
+          buildWatermark();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+    })();
   </script>
 </body>
 </html>
