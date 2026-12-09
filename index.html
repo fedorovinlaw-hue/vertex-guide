@@ -709,23 +709,30 @@
           <span style="font-size: 11px; background: rgba(245, 158, 11, 0.2); color: #fbbf24; padding: 2px 8px; border-radius: 6px; font-weight: 600;">Холдирование</span>
         </div>
         <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px;">
-          При привязке карты Google выполняет временную предавторизацию (холдирование <strong>SGD 35.00 / ~$26–35</strong>) для проверки платежеспособности. Эти деньги не списываются, а лишь замораживаются.
+          При привязке карты Google проводит проверку платежеспособности — временную блокировку (холд <strong>SGD 35.00 / ~$26–35</strong>). Деньги <strong>не списываются</strong>, но временно замораживаются.
         </p>
 
         <div style="background: rgba(0, 0, 0, 0.3); border-radius: 10px; padding: 12px; margin-bottom: 12px; font-size: 12px; line-height: 1.6;">
-          <strong style="color: #f8fafc;">⏳ Стандартный срок:</strong> Заморозка спадает автоматически в течение <strong>7–14 рабочих дней</strong> (зависит от банка карты).<br><br>
-          <strong style="color: #38bdf8;">⚡ Как ускорить возврат (до 24 часов):</strong><br>
-          1. Откройте в консоли Google: <a href="https://console.cloud.google.com/support" target="_blank" style="color: var(--primary); text-decoration: underline;">Support → Billing Support</a>.<br>
-          2. Выберите свой проект и нажмите <strong>Create Case / Chat with Support</strong>.<br>
-          3. Отправьте готовый текст обращения:
-          <div style="background: rgba(11, 15, 25, 0.8); border: 1px dashed rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 10px; margin-top: 8px; font-family: monospace; font-size: 11px; color: #bae6fd; user-select: text;">
-            «Hello! My Free Trial project is successfully activated. A temporary pre-authorization hold of SGD 35 (~$26) was placed on my card. Could you please release this hold on your side? Thank you!»
-          </div>
+          <strong style="color: #f8fafc;">⚠️ Реальность взаимодействия Google и WantToPay:</strong><br>
+          • <strong>Google отвечает:</strong> <em>«Со стороны мерчанта мы не списывали средства и сняли предавторизацию, обращайтесь к эмитенту карты»</em>.<br>
+          • <strong>WantToPay отвечает:</strong> <em>«Регламент разморозки неподтвержденных холдов банком-эмитентом — <strong>до 45 дней</strong>»</em>.<br><br>
+          
+          <strong style="color: #38bdf8;">🛡 Главное, что нужно знать:</strong>
+          <ul style="padding-left: 16px; margin-top: 4px; color: #94a3b8;">
+            <li><strong>Деньги не потеряны:</strong> Они остаются внутри вашей карты WantToPay в статусе «блокировка». Ни Google, ни сервис их не забрали.</li>
+            <li>По истечении срока (от 14 до 45 дней) вся сумма автоматически возвращается на ваш доступный баланс карты WantToPay.</li>
+            <li>Эти деньги вы сможете потратить на любые зарубежные подписки (OpenAI, Cursor, Claude) или на следующий цикл аккаунтов.</li>
+          </ul>
         </div>
 
-        <p style="font-size: 12px; color: #94a3b8; line-height: 1.5;">
-          Специалист биллинга снимет пред-авторизацию в системе, и банк сразу разблокирует остаток на карте.
-        </p>
+        <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.5;">
+          <strong style="color: #38bdf8;">⚡ Как попробовать ускорить возврат:</strong><br>
+          1. Напишите в поддержку Google (<a href="https://console.cloud.google.com/support" target="_blank" style="color: var(--primary); text-decoration: underline;">Billing Support</a>) запрос:<br>
+          <div style="background: rgba(11, 15, 25, 0.8); border: 1px dashed rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 8px; margin: 6px 0; font-family: monospace; font-size: 11px; color: #bae6fd; user-select: text;">
+            «Hello! My Free Trial is active. A temporary pre-authorization hold of SGD 35 was placed on my card. Could you please confirm hold cancellation on merchant side? Thank you!»
+          </div>
+          2. Сделайте скриншот ответа Google (где они пишут, что списания нет и холд отпущен) и отправьте в поддержку WantToPay с просьбой передать эмитенту для досрочного снятия блокировки. Если оператор откажет — средства гарантированно отвиснут сами по регламенту до 45 дней.
+        </div>
       </div>
 
       <div class="card">
